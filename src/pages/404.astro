@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BrandMonogram } from '../components/BrandMark';
+---
+
+<BaseLayout
+  locale="uz"
+  titleOverride="404 — Sahifa topilmadi | Dr. Jasurbek"
+  descriptionOverride="So‘ralgan sahifa topilmadi. Psixiatr Jasurbek Jumanazar o‘g‘li asosiy sahifasiga qayting."
+  noindex={true}
+>
+  <main
+    id="main-content"
+    tabindex="-1"
+    class="flex min-h-dvh flex-col items-center justify-center bg-[#F7F6F2] px-6 py-20 text-center"
+  >
+    <BrandMonogram className="h-12 w-12" />
+    <p class="mt-8 font-mono text-sm font-medium text-[#7F571B] tabular-nums">404</p>
+    <h1 class="mt-3 font-serif text-4xl font-medium text-[#101B2D] sm:text-5xl">
+      Sahifa topilmadi
+    </h1>
+    <p class="mt-4 max-w-[46ch] text-base leading-relaxed text-[#435266]">
+      Siz qidirgan manzil mavjud emas yoki ko‘chirilgan. Asosiy sahifaga qaytib qabul va ilmiy maqolalar bilan tanishishingiz mumkin.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/" class="btn-primary">Asosiy sahifaga qaytish</a>
+      <a href="/ru/" class="btn-secondary">На главную (RU)</a>
+      <a href="/en/" class="btn-secondary">Home (EN)</a>
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,95 @@
+---
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/400-italic.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/manrope/400.css';
+import '@fontsource/manrope/500.css';
+import '@fontsource/manrope/600.css';
+import '@fontsource/manrope/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '../styles/global.css';
+
+import { LOCALE_PATHS, type Locale } from '../data/profile';
+import { SITE_CONTENT } from '../data/translations';
+import { buildJsonLdGraph } from '../data/schema';
+
+interface Props {
+  locale: Locale;
+  titleOverride?: string;
+  descriptionOverride?: string;
+  noindex?: boolean;
+}
+
+const { locale, titleOverride, descriptionOverride, noindex = false } = Astro.props;
+const content = SITE_CONTENT[locale];
+const siteUrl = (Astro.site?.toString() ?? 'https://psixiatrjasurbek.uz').replace(/\/$/, '');
+const canonicalUrl = `${siteUrl}${LOCALE_PATHS[locale]}`;
+const ogImageUrl = `${siteUrl}/og-dr-jasurbek.jpg`;
+
+const pageTitle = titleOverride ?? content.meta.title;
+const pageDescription = descriptionOverride ?? content.meta.description;
+const jsonLd = buildJsonLdGraph(locale, siteUrl);
+---
+
+<!doctype html>
+<html lang={content.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="keywords" content={content.meta.keywords} />
+    <meta name="author" content="Dr. Jasurbek Jumanazar o'g'li (Egamberdiyev Jasur Jumanazar ugli)" />
+    <meta name="theme-color" content="#F7F6F2" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Multilingual SEO / GEO hreflang links -->
+    <link rel="alternate" hreflang="uz" href={`${siteUrl}/`} />
+    <link rel="alternate" hreflang="ru" href={`${siteUrl}/ru/`} />
+    <link rel="alternate" hreflang="en" href={`${siteUrl}/en/`} />
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Dr. Jasurbek — Psychiatry" />
+    <meta property="og:locale" content={content.ogLocale} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={content.hero.portraitAlt} />
+    <meta property="profile:first_name" content="Jasurbek" />
+    <meta property="profile:last_name" content="Egamberdiyev" />
+    <meta property="profile:username" content="psixiatr_jasurbek" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- AI / GEO / AEO Structured Knowledge Graph -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+
+  <body>
+    <a href="#main-content" class="skip-link">{content.skipToContent}</a>
+    <div class="scroll-progress-bar" data-scroll-progress aria-hidden="true"></div>
+    <slot />
+
+    <script>
+      import { initMotion } from '../scripts/motion';
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => initMotion(), { once: true });
+      } else {
+        initMotion();
+      }
+    </script>
+  </body>
+</html>

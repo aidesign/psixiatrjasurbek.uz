@@ -1,0 +1,36 @@
+User-agent: *
+Allow: /
+
+# Explicitly welcome search & AI answer-engine crawlers for GEO / AEO indexing
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Yandex
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://psixiatrjasurbek.uz/sitemap-index.xml
+# LLM-friendly structured profile: https://psixiatrjasurbek.uz/llms.txt

@@ -1,0 +1,529 @@
+---
+import { Picture } from 'astro:assets';
+import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
+import portraitImg from '../assets/dr-jasurbek-portrait.jpg';
+import { DOCTOR_CONTACTS, LOCALE_PATHS, PUBLICATIONS, SOCIAL_LINKS, type Locale } from '../data/profile';
+import { SITE_CONTENT } from '../data/translations';
+import HeaderNav from './HeaderNav';
+import ConditionsExplorer from './ConditionsExplorer';
+import NeuralCanvas from './NeuralCanvas';
+import ResearchArchive from './ResearchArchive';
+import FaqAccordion from './FaqAccordion';
+import ConsultationStudio from './ConsultationStudio';
+import { BrandMonogram, SocialIcon } from './BrandMark';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const content = SITE_CONTENT[locale];
+const conditionTopics = content.specialties.items.map((item) => item.shortLabel);
+---
+
+<HeaderNav client:load locale={locale} nav={content.nav} />
+
+<main id="main-content" tabindex="-1">
+  <!-- 1. HERO: Editorial split, calm clinical daylight, immediate LCP -->
+  <section class="bg-[#F7F6F2] pt-6 pb-14 sm:pt-8 sm:pb-16 lg:min-h-[calc(100dvh-5rem)] lg:flex lg:items-center lg:py-10">
+    <div class="mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-10">
+      <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <!-- Editorial narrative -->
+        <div class="lg:col-span-7">
+          <h1 class="font-serif text-[2.65rem] font-medium leading-[1.03] tracking-[-0.025em] text-[#101B2D] sm:text-[3.5rem] lg:text-[4.2rem] xl:text-[4.55rem]">
+            {content.hero.headline}
+          </h1>
+
+          <p
+            data-hero-enter
+            class="mt-6 max-w-[58ch] text-base leading-[1.68] text-[#435266] sm:text-lg"
+          >
+            {content.hero.lead}
+          </p>
+
+          <div data-hero-enter class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a href="#contact" class="btn-primary w-full sm:w-auto">
+              <span>{content.hero.primaryCta}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <a
+              href={`tel:${DOCTOR_CONTACTS.phoneRaw}`}
+              class="btn-secondary w-full sm:w-auto tabular-nums"
+            >
+              <Phone className="h-4 w-4 text-[#1C4B73]" aria-hidden="true" />
+              <span>{content.hero.secondaryCta}</span>
+            </a>
+          </div>
+
+          <!-- Grounded factual credential line (no hype stat blocks) -->
+          <dl
+            data-hero-enter
+            class="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-[#DED9CE] pt-6 sm:grid-cols-4"
+          >
+            {content.hero.facts.map((fact) => (
+              <div>
+                <dt class="text-xs font-medium text-[#435266]">{fact.label}</dt>
+                <dd class="mt-1 text-sm font-semibold leading-snug text-[#101B2D]">
+                  {fact.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        <!-- Portrait photograph (high-priority LCP asset, zero caption under image) -->
+        <div class="lg:col-span-5">
+          <div class="portrait-frame relative mx-auto max-w-[460px] overflow-hidden rounded-[1.5rem] border border-[#DED9CE] bg-[#EFECE5] shadow-[0_32px_72px_-32px_rgba(16,27,45,0.28)] lg:ml-auto lg:max-w-none">
+            <Picture
+              src={portraitImg}
+              formats={['avif', 'webp']}
+              fallbackFormat="jpg"
+              widths={[480, 720, 960]}
+              sizes="(max-width: 1023px) 92vw, 42vw"
+              alt={content.hero.portraitAlt}
+              fetchpriority="high"
+              loading="eager"
+              decoding="sync"
+              class="aspect-[4/4.85] w-full object-cover object-top"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CLINICAL SPECIALTIES: Asymmetric interactive index -->
+  <section id="specialties" class="border-t border-[#DED9CE] bg-[#EFECE5] py-20 sm:py-24 lg:py-28">
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
+      <div class="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <h2 class="font-serif text-4xl font-medium leading-[1.08] text-[#101B2D] sm:text-5xl lg:text-[3.35rem]">
+            {content.specialties.heading}
+          </h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-base leading-relaxed text-[#435266]">
+            {content.specialties.intro}
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-12 lg:mt-14">
+        <ConditionsExplorer
+          client:visible
+          items={content.specialties.items}
+          signsLabel={content.specialties.signsLabel}
+          approachLabel={content.specialties.approachLabel}
+          whenLabel={content.specialties.whenLabel}
+          ctaPrefix={content.specialties.ctaPrefix}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CLINICAL PHILOSOPHY + INTERACTIVE THREE.JS NEURAL EQUILIBRIUM SANCTUARY -->
+  <section
+    id="philosophy"
+    class="surface-dark bg-[#0E1A2B] py-20 text-[#F7F6F2] sm:py-24 lg:py-28"
+  >
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
+      <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
+        <div class="lg:col-span-6">
+          <h2 class="font-serif text-4xl font-medium leading-[1.08] text-[#F7F6F2] sm:text-5xl lg:text-[3.25rem]">
+            {content.sanctuary.heading}
+          </h2>
+
+          <blockquote class="mt-8 border-t border-white/14 pt-6 font-serif text-2xl italic leading-snug text-[#E6CFA2] sm:text-[1.75rem]">
+            {content.sanctuary.quote}
+          </blockquote>
+
+          <p class="mt-6 max-w-[58ch] text-base leading-relaxed text-[#C2D0DF]">
+            {content.sanctuary.body}
+          </p>
+
+          <div class="mt-10 divide-y divide-white/12 border-y border-white/12">
+            {content.sanctuary.pillars.map((pillar) => (
+              <div class="py-5" data-reveal>
+                <h3 class="font-serif text-2xl font-medium text-[#F7F6F2]">
+                  {pillar.title}
+                </h3>
+                <p class="mt-2 max-w-[58ch] text-sm leading-relaxed text-[#B2C3D6]">
+                  {pillar.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 lg:sticky lg:top-28">
+          <NeuralCanvas
+            client:visible
+            title={content.sanctuary.canvasTitle}
+            hint={content.sanctuary.canvasHint}
+            pauseLabel={content.sanctuary.pauseLabel}
+            resumeLabel={content.sanctuary.resumeLabel}
+            modes={content.sanctuary.modes}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. BIOGRAPHY ("MENING HAYOT YO'LIM"): Sticky narrative + editorial timeline -->
+  <section id="biography" class="border-t border-[#DED9CE] bg-[#F7F6F2] py-20 sm:py-24 lg:py-28">
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+        <div class="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
+          <h2 class="font-serif text-4xl font-medium leading-[1.08] text-[#101B2D] sm:text-5xl lg:text-[3.35rem]">
+            {content.biography.heading}
+          </h2>
+          <p class="mt-5 max-w-[46ch] text-base leading-relaxed text-[#435266] sm:text-lg">
+            {content.biography.intro}
+          </p>
+
+          <figure class="mt-10 rounded-2xl border border-[#DED9CE] bg-[#EFECE5] p-6 sm:p-7">
+            <blockquote class="font-serif text-2xl italic leading-snug text-[#101B2D]">
+              “{content.biography.closingQuote}”
+            </blockquote>
+            <figcaption class="mt-4 text-sm font-semibold text-[#7F571B]">
+              — {content.biography.closingAttribution}
+            </figcaption>
+          </figure>
+        </div>
+
+        <ol class="divide-y divide-[#DED9CE] border-y border-[#DED9CE] lg:col-span-7">
+          {content.biography.entries.map((entry) => (
+            <li class="py-8 sm:py-9" data-reveal>
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <span class="font-mono text-xs font-medium text-[#7F571B] tabular-nums">
+                  {entry.period}
+                </span>
+                <span class="text-xs font-medium text-[#435266]">{entry.location}</span>
+              </div>
+              <h3 class="mt-3 font-serif text-2xl font-medium leading-snug text-[#101B2D] sm:text-[1.8rem]">
+                {entry.title}
+              </h3>
+              <p class="mt-3 max-w-[62ch] text-base leading-relaxed text-[#435266]">
+                {entry.description}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SCIENTIFIC PUBLICATIONS & OFFICIAL CERTIFICATES -->
+  <section id="research" class="border-t border-[#DED9CE] bg-white py-20 sm:py-24 lg:py-28">
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
+      <div class="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <h2 class="font-serif text-4xl font-medium leading-[1.08] text-[#101B2D] sm:text-5xl lg:text-[3.35rem]">
+            {content.research.heading}
+          </h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-base leading-relaxed text-[#435266]">
+            {content.research.intro}
+          </p>
+          <p class="mt-3 font-mono text-xs text-[#7F571B]">
+            {content.research.affiliationNote}
+          </p>
+        </div>
+      </div>
+
+      <div class="mt-12">
+        <ResearchArchive
+          client:visible
+          locale={locale}
+          publications={PUBLICATIONS}
+          labels={{
+            expandAbstract: content.research.expandAbstract,
+            collapseAbstract: content.research.collapseAbstract,
+            copyCitation: content.research.copyCitation,
+            copiedLabel: content.research.copiedLabel,
+            viewJournal: content.research.viewJournal,
+            viewZenodo: content.research.viewZenodo,
+            viewOpenAire: content.research.viewOpenAire,
+            viewCertificate: content.research.viewCertificate,
+            downloadCertificate: content.research.downloadCertificate,
+            closeDialog: content.research.closeDialog,
+            certificateTitle: content.research.certificateTitle,
+            abstractLabel: content.research.abstractLabel,
+            findingLabel: content.research.findingLabel,
+          }}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PUBLIC EDUCATION COMMUNITY & VERIFIED SOCIAL CHANNELS -->
+  <section class="border-t border-[#DED9CE] bg-[#EFECE5] py-20 sm:py-24 lg:py-28">
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-5">
+          <h2 class="font-serif text-4xl font-medium leading-[1.08] text-[#101B2D] sm:text-5xl">
+            {content.community.heading}
+          </h2>
+          <p class="mt-5 text-base leading-relaxed text-[#435266]">
+            {content.community.lead}
+          </p>
+          <p class="mt-4 text-base font-semibold text-[#101B2D]">
+            {content.community.audienceFact}
+          </p>
+          <p class="mt-3 text-sm leading-relaxed text-[#435266]">
+            {content.community.missionNote}
+          </p>
+        </div>
+
+        <div class="lg:col-span-7">
+          <ul class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            {SOCIAL_LINKS.map((channel) => (
+              <li>
+                <a
+                  href={channel.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group flex min-h-[84px] items-center justify-between gap-4 rounded-2xl border border-[#DED9CE] bg-white px-5 py-4 text-[#101B2D] no-underline transition duration-200 hover:-translate-y-0.5 hover:border-[#101B2D]/40 hover:shadow-[0_14px_32px_-20px_rgba(16,27,45,0.28)]"
+                >
+                  <div class="flex min-w-0 items-center gap-3.5">
+                    <SocialIcon id={channel.id} className="h-8 w-8 shrink-0" />
+                    <div class="min-w-0">
+                      <span class="block text-base font-semibold text-[#101B2D]">
+                        {channel.label}
+                      </span>
+                      <span class="block truncate text-xs text-[#435266] tabular-nums">
+                        {channel.handle}
+                      </span>
+                    </div>
+                  </div>
+                  <ArrowUpRight
+                    className="h-4 w-4 shrink-0 text-[#435266] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#101B2D]"
+                    aria-hidden="true"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ (AEO / GEO Answer Engine Section) -->
+  <section id="faq" class="border-t border-[#DED9CE] bg-[#F7F6F2] py-20 sm:py-24 lg:py-28">
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+        <div class="lg:col-span-4">
+          <h2 class="font-serif text-4xl font-medium leading-[1.08] text-[#101B2D] sm:text-5xl">
+            {content.faq.heading}
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-[#435266]">
+            {content.faq.intro}
+          </p>
+        </div>
+
+        <div class="lg:col-span-8">
+          <FaqAccordion client:visible items={content.faq.items} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CONSULTATION & DIRECT CONTACT STUDIO -->
+  <section id="contact" class="border-t border-[#DED9CE] bg-white py-20 sm:py-24 lg:py-28">
+    <div class="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+        <!-- Direct clinic info -->
+        <div class="lg:col-span-5">
+          <h2 class="font-serif text-4xl font-medium leading-[1.08] text-[#101B2D] sm:text-5xl lg:text-[3.3rem]">
+            {content.consultation.heading}
+          </h2>
+          <p class="mt-5 max-w-[46ch] text-base leading-relaxed text-[#435266]">
+            {content.consultation.intro}
+          </p>
+
+          <dl class="mt-9 space-y-6 border-t border-[#DED9CE] pt-7">
+            <div class="flex items-start gap-3.5">
+              <span class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EFECE5] text-[#1C4B73]">
+                <MapPin className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-[0.1em] text-[#435266]">
+                  {content.consultation.clinicLabel}
+                </dt>
+                <dd class="mt-1 text-base font-semibold text-[#101B2D]">
+                  {content.consultation.clinicDetail}
+                </dd>
+                <a
+                  href={DOCTOR_CONTACTS.googleProfileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="editorial-link mt-1.5 text-sm font-semibold text-[#1C4B73]"
+                >
+                  <span>{content.community.googleCta}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <span class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EFECE5] text-[#1C4B73]">
+                <Phone className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-[0.1em] text-[#435266]">
+                  {content.consultation.phoneLabel}
+                </dt>
+                <dd class="mt-1">
+                  <a
+                    href={`tel:${DOCTOR_CONTACTS.phoneRaw}`}
+                    class="editorial-link font-mono text-lg font-medium text-[#101B2D] tabular-nums"
+                  >
+                    {DOCTOR_CONTACTS.phoneDisplay}
+                  </a>
+                </dd>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <span class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EFECE5] text-[#1C4B73]">
+                <Mail className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-[0.1em] text-[#435266]">
+                  {content.consultation.emailLabel}
+                </dt>
+                <dd class="mt-1">
+                  <a
+                    href={`mailto:${DOCTOR_CONTACTS.email}`}
+                    class="editorial-link break-all text-base font-medium text-[#101B2D]"
+                  >
+                    {DOCTOR_CONTACTS.email}
+                  </a>
+                </dd>
+              </div>
+            </div>
+          </dl>
+
+          <div class="mt-9 rounded-2xl border border-[#DED9CE] bg-[#F7F6F2] p-5 sm:p-6">
+            <div class="flex items-center gap-2.5 text-sm font-semibold text-[#101B2D]">
+              <ShieldCheck className="h-4 w-4 text-[#285F4E]" aria-hidden="true" />
+              <span>{content.consultation.confidentialityTitle}</span>
+            </div>
+            <p class="mt-2 text-sm leading-relaxed text-[#435266]">
+              {content.consultation.confidentialityBody}
+            </p>
+          </div>
+        </div>
+
+        <!-- Consultation intake studio -->
+        <div class="lg:col-span-7">
+          <ConsultationStudio
+            client:visible
+            topics={conditionTopics}
+            copy={content.consultation}
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 9. ARCHITECTURAL FOOTER -->
+<footer class="surface-dark bg-[#0E1A2B] py-16 text-[#F7F6F2]">
+  <div class="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
+    <div class="grid grid-cols-1 gap-10 border-b border-white/12 pb-12 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <div class="flex items-center gap-3">
+          <BrandMonogram className="h-9 w-9" />
+          <div>
+            <p class="font-serif text-2xl font-semibold leading-none text-[#F7F6F2]">
+              Dr. Jasurbek
+            </p>
+            <p class="mt-1 text-xs text-[#A9BCD1]">{DOCTOR_CONTACTS.academicName}</p>
+          </div>
+        </div>
+        <p class="mt-5 max-w-[46ch] text-sm leading-relaxed text-[#C2D0DF]">
+          {content.footer.roleLine}
+        </p>
+        <p class="mt-4 max-w-[50ch] text-xs leading-relaxed text-[#92A7BE]">
+          {content.footer.emergencyNotice}
+        </p>
+      </div>
+
+      <div class="lg:col-span-3">
+        <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#D4A95D]">
+          {content.nav.about}
+        </p>
+        <ul class="mt-4 space-y-2.5 text-sm text-[#D9E3EE]">
+          <li><a href="#specialties" class="editorial-link">{content.nav.specialties}</a></li>
+          <li><a href="#philosophy" class="editorial-link">{content.nav.philosophy}</a></li>
+          <li><a href="#biography" class="editorial-link">{content.nav.about}</a></li>
+          <li><a href="#research" class="editorial-link">{content.nav.research}</a></li>
+          <li><a href="#faq" class="editorial-link">{content.nav.faq}</a></li>
+          <li><a href="#contact" class="editorial-link">{content.nav.contact}</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-4">
+        <p class="text-xs font-semibold uppercase tracking-[0.12em] text-[#D4A95D]">
+          {content.consultation.directChannelsLabel}
+        </p>
+        <div class="mt-4 flex flex-col gap-2.5 text-sm">
+          <a
+            href={`tel:${DOCTOR_CONTACTS.phoneRaw}`}
+            class="editorial-link w-fit font-mono text-[#F7F6F2] tabular-nums"
+          >
+            {DOCTOR_CONTACTS.phoneDisplay}
+          </a>
+          <a
+            href={`mailto:${DOCTOR_CONTACTS.email}`}
+            class="editorial-link w-fit text-[#C2D0DF]"
+          >
+            {DOCTOR_CONTACTS.email}
+          </a>
+        </div>
+
+        <ul class="mt-5 flex flex-wrap gap-2.5">
+          {SOCIAL_LINKS.map((s) => (
+            <li>
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${s.label} — ${s.handle}`}
+                class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/14 bg-white/6 transition hover:border-[#D4A95D] hover:bg-white/14"
+              >
+                <SocialIcon id={s.id} className="h-5 w-5" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-[#92A7BE]">
+      <div class="flex flex-wrap items-center gap-4">
+        <span>© {new Date().getFullYear()} Dr. Jasurbek Jumanazar o‘g‘li. {content.footer.rights}</span>
+        <a href="/llms.txt" class="editorial-link text-[#C2D0DF]">
+          {content.footer.llmsLabel}
+        </a>
+      </div>
+
+      <nav aria-label="Footer language" class="flex items-center gap-3 font-medium">
+        <a href={LOCALE_PATHS.uz} hreflang="uz" class={locale === 'uz' ? 'text-[#F7F6F2] underline underline-offset-4' : 'text-[#92A7BE] hover:text-[#F7F6F2]'}>
+          O‘zbekcha
+        </a>
+        <span aria-hidden="true">·</span>
+        <a href={LOCALE_PATHS.ru} hreflang="ru" class={locale === 'ru' ? 'text-[#F7F6F2] underline underline-offset-4' : 'text-[#92A7BE] hover:text-[#F7F6F2]'}>
+          Русский
+        </a>
+        <span aria-hidden="true">·</span>
+        <a href={LOCALE_PATHS.en} hreflang="en" class={locale === 'en' ? 'text-[#F7F6F2] underline underline-offset-4' : 'text-[#92A7BE] hover:text-[#F7F6F2]'}>
+          English
+        </a>
+      </nav>
+    </div>
+  </div>
+</footer>
