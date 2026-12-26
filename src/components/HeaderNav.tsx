@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, Phone, X } from 'lucide-react';
-import { DOCTOR_CONTACTS, LOCALE_PATHS, type Locale } from '../data/profile';
+import { DOCTOR_CONTACTS, LOCALE_PATHS, withBase, type Locale } from '../data/profile';
 import type { SiteContent } from '../data/translations';
 import { BrandMonogram } from './BrandMark';
 
@@ -94,7 +94,7 @@ export default function HeaderNav({ locale, nav }: HeaderNavProps) {
         <div className="mx-auto flex h-20 max-w-[1320px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
           {/* Brand wordmark */}
           <a
-            href={LOCALE_PATHS[locale]}
+            href={withBase(LOCALE_PATHS[locale])}
             className="flex min-h-[44px] items-center gap-3 text-[#101B2D] no-underline"
           >
             <BrandMonogram className="h-9 w-9 shrink-0" />
@@ -132,7 +132,7 @@ export default function HeaderNav({ locale, nav }: HeaderNavProps) {
                 return (
                   <a
                     key={opt.code}
-                    href={LOCALE_PATHS[opt.code]}
+                    href={withBase(LOCALE_PATHS[opt.code])}
                     hrefLang={opt.code}
                     aria-current={active ? 'page' : undefined}
                     aria-label={opt.name}
@@ -216,7 +216,7 @@ export default function HeaderNav({ locale, nav }: HeaderNavProps) {
                 return (
                   <a
                     key={opt.code}
-                    href={LOCALE_PATHS[opt.code]}
+                    href={withBase(LOCALE_PATHS[opt.code])}
                     hrefLang={opt.code}
                     aria-current={active ? 'page' : undefined}
                     className={`inline-flex min-h-[44px] flex-1 items-center justify-center rounded-xl border text-sm font-semibold ${

@@ -170,3 +170,11 @@ export const LOCALE_PATHS: Record<Locale, string> = {
   ru: '/ru/',
   en: '/en/',
 };
+
+export function withBase(path: string): string {
+  const rawBase = import.meta.env.BASE_URL || '/';
+  const base = rawBase.endsWith('/') ? rawBase.slice(0, -1) : rawBase;
+  const clean = path.startsWith('/') ? path : `/${path}`;
+  if (clean === '/') return base ? `${base}/` : '/';
+  return `${base}${clean}`;
+}

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { BrandMonogram } from '../components/BrandMark';
+import { withBase } from '../data/profile';
 ---
 
 <BaseLayout
@@ -23,9 +24,9 @@ import { BrandMonogram } from '../components/BrandMark';
       Siz qidirgan manzil mavjud emas yoki ko‘chirilgan. Asosiy sahifaga qaytib qabul va ilmiy maqolalar bilan tanishishingiz mumkin.
     </p>
     <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <a href="/" class="btn-primary">Asosiy sahifaga qaytish</a>
-      <a href="/ru/" class="btn-secondary">На главную (RU)</a>
-      <a href="/en/" class="btn-secondary">Home (EN)</a>
+      <a href={withBase('/')} class="btn-primary">Asosiy sahifaga qaytish</a>
+      <a href={withBase('/ru/')} class="btn-secondary">На главную (RU)</a>
+      <a href={withBase('/en/')} class="btn-secondary">Home (EN)</a>
     </div>
   </main>
 </BaseLayout>

@@ -4,9 +4,11 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 const site = process.env.SITE_URL || 'https://psixiatrjasurbek.uz';
+const base = process.env.BASE_PATH || '/';
 
 export default defineConfig({
   site,
+  base,
   output: 'static',
   trailingSlash: 'ignore',
   compressHTML: true,

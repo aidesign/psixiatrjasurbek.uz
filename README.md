@@ -2,6 +2,9 @@
 
 Official trilingual (`UZ`, `RU`, `EN`) landing page for **Psychiatrist Dr. Jasurbek Jumanazar o‘g‘li (Egamberdiyev Jasur Jumanazar ugli)** — Shox MED Private Clinic & Assistant Lecturer in Pharmacology at Andijan State Medical Institute.
 
+- **Production (Cloudflare Workers):** https://psixiatrjasurbek.uz
+- **GitHub Pages Preview:** https://aidesign.github.io/psixiatrjasurbek.uz/
+
 ## Technology Stack
 
 - **Framework:** Astro (static pre-rendered output)

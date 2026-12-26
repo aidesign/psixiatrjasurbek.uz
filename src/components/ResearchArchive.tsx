@@ -9,7 +9,7 @@ import {
   FileText,
   X,
 } from 'lucide-react';
-import type { Locale, Publication } from '../data/profile';
+import { withBase, type Locale, type Publication } from '../data/profile';
 
 interface ResearchArchiveProps {
   locale: Locale;
@@ -263,7 +263,7 @@ export default function ResearchArchive({
 
               <div className="flex shrink-0 items-center gap-2">
                 <a
-                  href={activeCert.certificatePdf}
+                  href={withBase(activeCert.certificatePdf)}
                   download
                   className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-[#C6C0B4] bg-[#F7F6F2] px-3.5 py-2 text-xs font-semibold text-[#101B2D] transition hover:border-[#101B2D]"
                 >
@@ -284,7 +284,7 @@ export default function ResearchArchive({
             <div className="flex-1 bg-[#EFECE5] p-3 sm:p-5">
               <iframe
                 title={`${labels.certificateTitle}: ${activeCert.title}`}
-                src={`${activeCert.certificatePdf}#view=FitH`}
+                src={`${withBase(activeCert.certificatePdf)}#view=FitH`}
                 className="h-[68dvh] w-full rounded-xl border border-[#DED9CE] bg-white"
               />
             </div>

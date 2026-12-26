@@ -2,7 +2,7 @@
 import { Picture } from 'astro:assets';
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import portraitImg from '../assets/dr-jasurbek-portrait.jpg';
-import { DOCTOR_CONTACTS, LOCALE_PATHS, PUBLICATIONS, SOCIAL_LINKS, type Locale } from '../data/profile';
+import { DOCTOR_CONTACTS, LOCALE_PATHS, PUBLICATIONS, SOCIAL_LINKS, withBase, type Locale } from '../data/profile';
 import { SITE_CONTENT } from '../data/translations';
 import HeaderNav from './HeaderNav';
 import ConditionsExplorer from './ConditionsExplorer';
@@ -506,21 +506,21 @@ const conditionTopics = content.specialties.items.map((item) => item.shortLabel)
     <div class="mt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-[#92A7BE]">
       <div class="flex flex-wrap items-center gap-4">
         <span>© {new Date().getFullYear()} Dr. Jasurbek Jumanazar o‘g‘li. {content.footer.rights}</span>
-        <a href="/llms.txt" class="editorial-link text-[#C2D0DF]">
+        <a href={withBase('/llms.txt')} class="editorial-link text-[#C2D0DF]">
           {content.footer.llmsLabel}
         </a>
       </div>
 
       <nav aria-label="Footer language" class="flex items-center gap-3 font-medium">
-        <a href={LOCALE_PATHS.uz} hreflang="uz" class={locale === 'uz' ? 'text-[#F7F6F2] underline underline-offset-4' : 'text-[#92A7BE] hover:text-[#F7F6F2]'}>
+        <a href={withBase(LOCALE_PATHS.uz)} hreflang="uz" class={locale === 'uz' ? 'text-[#F7F6F2] underline underline-offset-4' : 'text-[#92A7BE] hover:text-[#F7F6F2]'}>
           O‘zbekcha
         </a>
         <span aria-hidden="true">·</span>
-        <a href={LOCALE_PATHS.ru} hreflang="ru" class={locale === 'ru' ? 'text-[#F7F6F2] underline underline-offset-4' : 'text-[#92A7BE] hover:text-[#F7F6F2]'}>
+        <a href={withBase(LOCALE_PATHS.ru)} hreflang="ru" class={locale === 'ru' ? 'text-[#F7F6F2] underline underline-offset-4' : 'text-[#92A7BE] hover:text-[#F7F6F2]'}>
           Русский
         </a>
         <span aria-hidden="true">·</span>
-        <a href={LOCALE_PATHS.en} hreflang="en" class={locale === 'en' ? 'text-[#F7F6F2] underline underline-offset-4' : 'text-[#92A7BE] hover:text-[#F7F6F2]'}>
+        <a href={withBase(LOCALE_PATHS.en)} hreflang="en" class={locale === 'en' ? 'text-[#F7F6F2] underline underline-offset-4' : 'text-[#92A7BE] hover:text-[#F7F6F2]'}>
           English
         </a>
       </nav>
